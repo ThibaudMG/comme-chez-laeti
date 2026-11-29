@@ -151,13 +151,27 @@
   .nav-actions{
     display:flex; align-items:center; gap:10px;
   }
+  .nav-social{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:40px; height:40px;
+    border-radius:999px;
+    text-decoration:none;
+    transition:transform .2s ease, background .2s ease;
+  }
+  .nav-social:hover{ transform:translateY(-1px); background:rgba(58,42,32,0.06); }
+  .nav-social img{
+    width:22px; height:22px;
+    display:block;
+    object-fit:contain;
+  }
 
   .nav-toggle{ display:none; }
   .nav-mobile{ display:none; }
 
   @media (max-width:960px){
     .nav-links{ display:none; }
-    .nav-actions{ display:none; }
+    .nav-actions .nav-cta{ display:none; }
+    .nav-actions{ gap:4px; }
     .nav-toggle{
       display:inline-flex; align-items:center; justify-content:center;
       width:44px; height:44px;
@@ -203,14 +217,36 @@
     padding:clamp(40px, 8vw, 84px) 0 clamp(32px, 6vw, 64px);
     overflow:hidden;
   }
+  .hero-inner{
+    display:flex;
+    align-items:center;
+    gap:clamp(24px, 5vw, 48px);
+  }
+  .hero-logo{
+    flex:none;
+    width:clamp(180px, 36vw, 320px);
+    height:auto;
+    aspect-ratio:1;
+    border-radius:50%;
+    object-fit:cover;
+    box-shadow:var(--shadow);
+  }
   .hero h1{
     font-size:clamp(34px, 9vw, 78px);
-    line-height:0.96;
+    line-height:1.12;
     margin-bottom:0;
     max-width:none;
     word-wrap:break-word;
   }
-  .hero h1 .line2{ color:var(--ember); display:block; }
+  .hero h1 .line2{ color:var(--ember); }
+  @media (max-width:700px){
+    .hero-inner{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:22px;
+    }
+    .hero-logo{ width:clamp(160px, 52vw, 240px); }
+  }
 
   .offer{
     padding:clamp(40px, 7vw, 64px) 0;
@@ -267,6 +303,17 @@
     color:var(--ink-soft);
     margin-bottom:28px;
   }
+  .offer p.lede-sm{
+    font-size:clamp(13px, 2vw, 14px);
+  }
+  .offer-points{
+    margin:0 0 28px;
+    padding-left:1.2em;
+    font-size:clamp(16px, 2.5vw, 19px);
+    color:var(--ink-soft);
+  }
+  .offer-points li{ margin-bottom:10px; }
+  .offer-points li:last-child{ margin-bottom:0; }
   .hero-actions{
     display:flex; gap:14px; flex-wrap:wrap; align-items:center;
   }
@@ -395,11 +442,36 @@
   .about{ background:var(--paper); }
   .about .section-tag,
   .about .section-head h2{ color:var(--ink); }
-  .about-grid{
-    max-width:720px;
+  .about-split{
+    display:grid;
+    grid-template-columns:minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap:clamp(28px, 5vw, 48px);
+    align-items:stretch;
   }
+  .about-split > *{
+    min-width:0;
+    max-width:100%;
+  }
+  .about-grid{ max-width:none; }
   .about p{ color:var(--ink-soft); margin:0 0 18px; font-size:17px; }
   .about p:last-child{ margin-bottom:0; }
+  .about-photo{
+    position:relative;
+    width:100%;
+    height:100%;
+    margin:0;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .about-photo img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center top;
+  }
   .about-highlight{
     margin:26px 0 0;
     padding:14px 0 14px 18px;
@@ -415,6 +487,15 @@
     color:var(--ember);
     letter-spacing:0.02em;
     text-transform:uppercase;
+  }
+  @media (max-width:960px){
+    .about-split{ grid-template-columns:1fr; }
+    .about-photo{
+      max-width:420px;
+      margin:0 auto;
+      aspect-ratio:3/4;
+      height:auto;
+    }
   }
 
   .schedule-card{
@@ -700,6 +781,12 @@
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-actions">
+      <a class="nav-social" href="https://www.instagram.com/commechezlaeti/" target="_blank" rel="noopener" aria-label="Instagram">
+        <img src="assets/icons/Instagram_Symbol_0.svg" alt="" width="22" height="22">
+      </a>
+      <a class="nav-social" href="https://www.facebook.com/comme.chezlaeti.3" target="_blank" rel="noopener" aria-label="Facebook">
+        <img src="assets/icons/facebook.png" alt="" width="22" height="22">
+      </a>
       <a class="nav-cta" href="#adresse">Me trouver</a>
       <a class="nav-cta nav-cta-ember" href="#contact">Me contacter</a>
     </div>
@@ -720,7 +807,8 @@
 
   <!-- ===== HERO ===== -->
   <header class="hero">
-    <div class="wrap">
+    <div class="wrap hero-inner">
+      <img class="hero-logo" src="assets/logo.png" alt="Comme chez Laeti — Food truck et cuisine événementielle" width="480" height="480">
       <h1>La cuisine,<span class="line2">presque comme à la maison.</span></h1>
     </div>
   </header>
@@ -730,18 +818,24 @@
     <div class="wrap offer-split">
       <div class="offer-copy">
         <h2>Food Truck</h2>
-        <p class="lede">Je vous cuisine chaque jour des burgers gourmands, des plats et des desserts généreux, avec des produits frais et de saison. Une cuisine familiale, et un accueil qui l'est tout autant.</p>
+        <p class="lede">Comme chez Laeti, c'est votre pause gourmande du midi sur Mérignac, là où la cuisine maison rencontre la convivialité — aussi bien pour décrocher des bureaux et du travail que pour faire une belle découverte au hasard d'un trajet, autour d'une halte savoureuse et réconfortante.</p>
+        <p class="lede">Au menu&nbsp;: Des burgers gourmands préparés à la demande, un plat mijoté qui change au fil des envies ainsi qu'un dessert maison pour terminer sur une note sucrée.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#adresse">Trouver le camion</a>
         </div>
       </div>
       <div class="carousel" data-carousel aria-roledescription="carousel" aria-label="Photos du food truck">
         <div class="carousel-track">
-          <div class="carousel-slide"><img src="assets/truck.jpeg" alt="Food truck Comme chez Laeti"></div>
-          <div class="carousel-slide"><img src="assets/burger1.jpeg" alt="Burger gourmand fait maison"></div>
-          <div class="carousel-slide"><img src="assets/dish1.jpeg" alt="Plat du jour fait maison"></div>
-          <div class="carousel-slide"><img src="assets/burger.jpeg" alt="Burger Comme chez Laeti"></div>
-          <div class="carousel-slide"><img src="assets/dish2.jpeg" alt="Assiette généreuse"></div>
+          <div class="carousel-slide"><img src="assets/truck.jpg" alt="Food truck Comme chez Laeti" loading="eager"></div>
+          <div class="carousel-slide"><img src="assets/truck-arriere.jpg" alt="Food truck Comme chez Laeti, vue arrière" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/truck-profil.jpg" alt="Food truck Comme chez Laeti en profil" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/burger.jpg" alt="Burger gourmand fait maison" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/burgers.jpg" alt="Burgers gourmands préparés à la demande" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/burgers-brie.jpg" alt="Burgers au brie et chorizo" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/burger-close.jpg" alt="Burger Comme chez Laeti en gros plan" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/dessert-chocolat.jpg" alt="Dessert maison au chocolat" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/moelleux.jpg" alt="Moelleux poire chocolat fait maison" loading="lazy"></div>
+          <div class="carousel-slide"><img src="assets/poivrons.jpg" alt="Poivrons frais pour la cuisine maison" loading="lazy"></div>
         </div>
         <button class="carousel-btn prev" type="button" aria-label="Image précédente">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -759,13 +853,20 @@
     <div class="wrap offer-split">
       <div class="offer-copy">
         <h2>Cuisine évènementielle</h2>
-        <p class="lede">Je vous prépare une cuisine artisanale, gourmande et généreuse à partager sans chichis, directement au cœur de votre quotidien, au travail sur site comme à la maison.</p>
+        <p class="lede"><strong>6 années de gourmandises partagées ensemble le midi... il est temps de vous régaler le reste du temps aussi&nbsp;!</strong></p>
+        <p class="lede">Je vous prépare une cuisine gourmande et généreuse à partager sans chichis, directement au cœur de votre quotidien, au travail sur site presque comme à la maison &nbsp;:</p>
+        <ul class="offer-points">
+          <li><strong>Des réceptions debouts et apéritifs gourmands aux buffets conviviaux</strong>, avec plusieurs propositions au choix pour composer un moment qui vous ressemble.</li>
+          <li><strong>L'arrivée avec le food truck</strong> pour apporter une touche vivante, chaleureuse et surprenante directement sur votre lieu d'accueil.</li>
+          <li><strong>Installation et dressage sur place</strong>&nbsp;: mise en place et dressage du buffet directement dans le lieu de votre choix, pour que vous n'ayez qu'à profiter de vos invités.</li>
+        </ul>
+        <p class="lede lede-sm"><strong>Pour combien de personnes à régaler ?</strong> Je privilégie les événements à taille humaine afin de garantir une cuisine maison, soignée et préparée avec attention. Que ce soit pour un petit groupe, une réunion d'équipe, un afterwork ou un moment partagé entre proches, la formule s'adapte à votre occasion. Pour les demandes plus importantes, n'hésitez pas à me glisser un mot en amont afin qu'on voit ensemble ce qui est possible.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#contact">Me contacter</a>
         </div>
       </div>
       <div class="menu-block">
-        <p class="menu-subtitle">Les thèmes que je vous propose, au choix&nbsp;:</p>
+        <p class="menu-subtitle">Les thèmes que je vous propose, au choix (détails sur demande)&nbsp;:</p>
         <ul class="menu-list" aria-label="Menus événementiels">
         <li><span class="ico" aria-hidden="true">🌱</span>100&nbsp;% terroir</li>
         <li><span class="ico" aria-hidden="true">🌍</span>Saveur du monde</li>
@@ -773,7 +874,7 @@
         <li><span class="ico" aria-hidden="true">🌴</span>L'exotique</li>
         <li><span class="ico" aria-hidden="true">🍔</span>Burgers gourmands</li>
         <li><span class="ico" aria-hidden="true">🍲</span>Le festin Gascon</li>
-        <li><span class="ico" aria-hidden="true">🛋️</span>Pause gourmande sur canapé</li>
+        <li><span class="ico" aria-hidden="true">🥂​</span>L'instant apéro</li>
         <li><span class="ico" aria-hidden="true">🕰️</span>Menu nostalgie</li>
         </ul>
       </div>
@@ -942,10 +1043,15 @@
           <h2>Comme chez Laeti</h2>
         </div>
       </div>
-      <div class="about-grid">
-        <p>Depuis plusieurs années, Laeti pose son food truck près du circuit de Mérignac pour régaler les habitués du déjeuner. Ici, tout est fait maison : burgers gourmands, plats du jour qui changent selon les saisons, et desserts qui font parler d'eux autant que les burgers.</p>
-        <p>Ce qu'on retient surtout, c'est l'accueil. Les clients reviennent pour la cuisine généreuse, mais aussi pour Laeti elle-même : souriante, chaleureuse, toujours un mot gentil. Une vraie pause conviviale dans la journée.</p>
-        <p class="about-highlight"><strong>100&nbsp;% fait maison</strong> — produits frais, recettes généreuses, sans compromis.</p>
+      <div class="about-split">
+        <div class="about-grid">
+          <p>Comme chez Laeti, c'est avant tout Laetitia &nbsp;: une cuisine faite maison, de bons produits choisis avec soin, et le plaisir de les partager autour d'une table. Avant de me consacrer au food truck et à la cuisine événementielle, mon parcours a suivi d'autres chemins, mais cuisiner a toujours été ma façon de faire plaisir, de rassembler et de prendre soin des autres.</p>
+          <p>Ce que j'aime, c'est préparer des assiettes généreuses, sincères et mijotées avec soin, sans chichis. Toujours curieuse d'apprendre et de progresser, je continue d'ailleurs de me former régulièrement pour affiner mes techniques et mes pratiques en cuisine. Que ce soit pour la pause déjeuner du quotidien ou pour un temps fort partagé, je mets la même énergie et la même envie de bien faire&nbsp;: une cuisine conviviale, authentique et accueillante, presque comme à la maison.</p>
+          <p class="about-highlight"><strong>Du fait maison</strong> — produits frais, recettes généreuses, sans compromis.</p>
+        </div>
+        <figure class="about-photo">
+          <img src="assets/laeti.jpg" alt="Laetitia, fondatrice de Comme chez Laeti" width="900" height="1200" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
